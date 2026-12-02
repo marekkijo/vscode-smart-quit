@@ -1,0 +1,75 @@
+{
+  "name": "vscode-smart-quit",
+  "displayName": "Smart Quit",
+  "description": "Close the current VS Code window on Cmd+Q unless it is the last active window, then quit the app.",
+  "version": "0.0.2",
+  "publisher": "marek-local",
+  "author": {
+    "name": "Marek Kijo",
+    "email": "marekkijo@gmail.com"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "smartQuit.handleCmdQ",
+        "title": "Smart Quit: Handle Cmd+Q"
+      },
+      {
+        "command": "smartQuit.showStatus",
+        "title": "Smart Quit: Show Status"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "smartQuit.handleCmdQ",
+        "key": "cmd+q",
+        "mac": "cmd+q",
+        "when": "isMac"
+      }
+    ],
+    "configuration": {
+      "title": "Smart Quit",
+      "properties": {
+        "smartQuit.heartbeatIntervalMs": {
+          "type": "number",
+          "default": 4000,
+          "minimum": 1000,
+          "description": "How often each VS Code window refreshes its presence in the shared registry."
+        },
+        "smartQuit.staleWindowThresholdMs": {
+          "type": "number",
+          "default": 12000,
+          "minimum": 3000,
+          "description": "How old a window heartbeat can be before the window is considered gone."
+        },
+        "smartQuit.showNotifications": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show an information message when Smart Quit decides to close a window instead of quitting."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.17",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^3.6.2",
+    "typescript": "^5.8.3"
+  }
+}
